@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="113 52 679 679" width="679" height="679" role="img" aria-label="11H11 Get Started">
+  <defs>
+    <linearGradient id="disc" gradientUnits="userSpaceOnUse" x1="213.3" y1="152.3" x2="691.7" y2="630.7">
+      <stop stop-color="#006ffe"/><stop offset="0.5" stop-color="#4544fd"/><stop offset="1" stop-color="#8c14ff"/>
+    </linearGradient>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="661" y1="181" x2="244" y2="602">
+      <stop stop-color="#d9d9d9"/><stop offset="0.45" stop-color="#f6f6f6"/><stop offset="1" stop-color="#fdfdfd"/>
+    </linearGradient>
+    <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="245" y1="183" x2="660" y2="600">
+      <stop stop-color="#e8e8e8"/><stop offset="0.30" stop-color="#f5f5f5"/><stop offset="0.60" stop-color="#fdfdfd"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="hub" gradientUnits="userSpaceOnUse" x1="416.5" y1="355.5" x2="488.5" y2="427.5">
+      <stop stop-color="#006ffe"/><stop offset="0.5" stop-color="#4544fd"/><stop offset="1" stop-color="#8c14ff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="452.5" cy="391.5" r="338.25" fill="url(#disc)"/>
+  <path fill="url(#back)" d="M452.5 264.5 633.5 174.5 A27 27 0 0 1 669.5 210.5 L579.5 391.5 C551 450 511 490 452.5 518.5 L271.5 608.5 A27 27 0 0 1 235.5 572.5 L325.5 391.5 C354 333 394 293 452.5 264.5Z"/>
+  <path fill="url(#front)" d="M325.5 391.5 235.5 210.5 A27 27 0 0 1 271.5 174.5 L452.5 264.5 C511 293 551 333 579.5 391.5 L669.5 572.5 A27 27 0 0 1 633.5 608.5 L452.5 518.5 C394 490 354 450 325.5 391.5Z"/>
+  <circle cx="452.5" cy="391.5" r="50.8" fill="url(#hub)"/>
+</svg>

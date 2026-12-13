@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 162" width="198" height="162" role="img" aria-label="11H11 Task View icon">
+  <defs>
+    <linearGradient id="backGradient" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="161">
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="frontGradient" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="115">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bcbcbc"/>
+    </linearGradient>
+  </defs>
+  <!-- Opaque rear panel -->
+  <path fill="url(#backGradient)" d="M34 48H98A34 34 0 0 1 132 82V144A17 17 0 0 1 115 161H17A17 17 0 0 1 0 144V82A34 34 0 0 1 34 48Z"/>
+  <!-- Front panel: full opacity outside the intersection -->
+  <path fill="url(#frontGradient)" d="M100 1H164A34 34 0 0 1 198 35V98A17 17 0 0 1 181 115H132V82A34 34 0 0 0 98 48H66V35A34 34 0 0 1 100 1Z"/>
+  <!-- Same front gradient, 50% opacity only in the intersection -->
+  <path fill="url(#frontGradient)" opacity="0.5" d="M66 48H98A34 34 0 0 1 132 82V115H83A17 17 0 0 1 66 98Z"/>
+</svg>

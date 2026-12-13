@@ -1,0 +1,46 @@
+/* WebWindows 11H11 — shared update detector. No credentials, archives or service worker. */
+(()=>{'use strict';
+const MAIN='https://fppps.github.io/Win12/', API='https://api.github.com/repos/fppps/Win12/contents/', INTERVAL=900000, KEY='webwindows.11h11.detector.', HEARTBEAT=5000, TTL=25000;
+const directory=(document.querySelector('meta[name="ww11-build-directory"]')?.content||'').replace(/^\/+|\/+$/g,'');
+const root=new URL(directory?directory.split('/').map(encodeURIComponent).join('/')+'/':'./',MAIN);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}};
+const write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
+const emit=()=>window.dispatchEvent(new Event('ww11:detector'));
+const id=globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);let suspended=false, busy=null;
+const compare=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+function spec(doc){const m=/^Windows 12\s+11H11\s*[—–-]\s*(\d+\.\d+\.\d+)\.(Release-?Preview|Release|Beta|Experimental)\s*$/i.exec(doc.title.trim());if(!m)return null;const type=({release:'Release',releasepreview:'Release Preview',beta:'Beta',experimental:'Experimental'})[m[2].toLowerCase().replace(/-/g,'')];return {version:'11H11',kd:doc.querySelector('meta[name="ww11-kd"]')?.content||'211',build:m[1],type};}
+function folder(name){const m=/^(Experimental|Beta|Release-preview)_(\d{2})(\d{2})(\d{3,})$/i.exec(name);if(!m)return null;const type=({experimental:'Experimental',beta:'Beta','release-preview':'Release Preview'})[m[1].toLowerCase()];return {name,build:`${m[2]}.${m[3]}.${m[4]}`,type,url:new URL(encodeURIComponent(name)+'/index.html',root).href};}
+const current=spec(document)||{version:'11H11',kd:'211',build:'26.11.160',type:'Release'};
+const newer=b=>compare(b.build,current.build)>0;
+function tabs(){const now=Date.now(),a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(KEY+'tab.')){const t=Number(localStorage.getItem(k));if(now-t<TTL)a.push(k);}}}catch{}return a;}
+function mode(){return read('forcedUntil',0)>Date.now()?'automatic':read('mode','manual')==='automatic'?'automatic':'manual';}
+function locked(){return read('forcedUntil',0)>Date.now();}
+function heartbeat(){if(suspended)return;try{localStorage.setItem(KEY+'tab.'+id,String(Date.now()));for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k?.startsWith(KEY+'tab.')&&Date.now()-Number(localStorage.getItem(k))>=TTL)localStorage.removeItem(k);}}catch{}if(tabs().length>1&&!locked()&&mode()!=='manual'){write('mode','manual');emit();}}
+function stop(){suspended=true;try{localStorage.removeItem(KEY+'tab.'+id)}catch{}}
+heartbeat();setInterval(heartbeat,HEARTBEAT);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',()=>{suspended=false;heartbeat()});
+window.addEventListener('storage',e=>{if(e.key?.startsWith(KEY)){if(e.key.startsWith(KEY+'tab.')){if(tabs().length>1&&!locked()&&mode()!=='manual')write('mode','manual');}else emit();}});
+function setMode(v){if(locked()||(v==='automatic'&&tabs().length>1))return false;write('mode',v==='automatic'?'automatic':'manual');emit();return true;}
+function force(until=Date.now()+3600000){const was=locked();write('mode','automatic');write('forcedUntil',Math.max(until,read('forcedUntil',0)));if(!was)write('forceNotice',Date.now());emit();}
+const lock=(name,fn)=>navigator.locks?.request?navigator.locks.request(KEY+name,fn):fn();
+async function attempt(){return lock('attempt',()=>{const now=Date.now(),a=read('attempts',[]).filter(t=>now-t<60000);a.push(now);write('attempts',a.slice(-50));if(a.length>=50&&!locked())force();return !locked();});}
+async function get(url,opts={}){const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000),...opts});if(!r.ok||r.status===206)throw Error('HTTP '+r.status+' — '+new URL(url).pathname);return r;}
+async function getSpec(url){const r=await get(url);const html=await r.text();return spec(new DOMParser().parseFromString(html,'text/html'));}
+function snapshot(){return read('snapshot',{builds:[],at:0,error:''});}
+async function scan(){let error='',builds=snapshot().builds;const now=Date.now();write('lastCheck',now);let list=null;
+ if(now>=read('apiBlockedUntil',0)){
+  try{const r=await fetch(API+directory.split('/').filter(Boolean).map(encodeURIComponent).join('/'),{cache:'no-store',signal:AbortSignal.timeout(15000)});const remaining=r.headers.get('x-ratelimit-remaining'),reset=Number(r.headers.get('x-ratelimit-reset'))*1000,retry=Number(r.headers.get('retry-after'))*1000; if((r.status===403||r.status===429)&&(remaining==='0'||retry||r.status===429)){const until=Math.max(now+60000,reset||0,now+(retry||0));write('apiBlockedUntil',until);force(until);throw Error('GitHub API limit reached. Automatic detection will resume when available.');}if(!r.ok)throw Error('GitHub API HTTP '+r.status);list=await r.json();if(!Array.isArray(list))throw Error('Invalid folder listing');if(remaining!==null&&Number(remaining)<=5){const until=reset>now?reset:now+3600000;force(until);if(Number(remaining)===0)write('apiBlockedUntil',until);}}
+  catch(e){error=e.message||'Could not retrieve build folders.';}
+ }else error='GitHub API limit reached. Waiting for reset.';
+ if(list){const candidates=list.filter(e=>e.type==='dir').map(e=>folder(e.name)).filter(Boolean);const results=await Promise.allSettled(candidates.map(async b=>{const s=await getSpec(b.url);return s&&s.build===b.build&&s.type===b.type?{...b,kd:s.kd}:null}));builds=results.flatMap(r=>r.status==='fulfilled'&&r.value?[r.value]:[]);}
+ else builds=builds.filter(b=>b.type!=='Release');
+ try{const s=await getSpec(MAIN);if(!s||s.type!=='Release')throw Error('Official specifications unavailable');builds=builds.filter(b=>b.type!=='Release');builds.push({...s,name:s.build+'.Release',url:MAIN});}catch(e){error=error||e.message;const old=snapshot().builds.find(b=>b.type==='Release');if(old)builds.push(old);}
+ const result={builds:builds.sort((a,b)=>compare(b.build,a.build)),at:Date.now(),error};write('snapshot',result);emit();return result;
+}
+async function check(manual=false){if(manual&&!(await attempt()))return snapshot();if(busy)return busy;if(!manual&&mode()!=='automatic')return snapshot();busy=lock('network',async()=>{const now=Date.now(),last=read('lastCheck',0);if(now-last<(manual?15000:INTERVAL))return snapshot();if(manual&&locked())return snapshot();return scan();});try{return await busy}finally{busy=null;}}
+function files(b){const base=new URL('./',b.url);return [new URL('index.html',base).href,new URL('styles.css',base).href,new URL('script.js',base).href,new URL('UpdateDetector.js',MAIN).href];}
+async function confirm(b){const s=await getSpec(b.url);if(!s||s.build!==b.build||s.type!==b.type)throw Error('The destination build has changed. Check for updates again.');return true;}
+async function prepare(b,{signal,onProgress=()=>{}}={}){const urls=files(b),sizes=await Promise.all(urls.map(async url=>{try{const r=await get(url,{method:'HEAD',signal});const len=r.headers.get('content-length'),enc=r.headers.get('content-encoding');return (!enc||enc==='identity')&&len&&/^\d+$/.test(len)&&+len>0?+len:null}catch{return null}}));let byteMode=sizes.every(n=>n!==null),total=byteMode?sizes.reduce((a,v)=>a+v,0):urls.length,received=0,completed=0,bytes=0;onProgress({received,total,completed,bytes,file:'',complete:false});
+ for(let i=0;i<urls.length;i++){const url=urls[i],r=await get(url,{signal}),type=r.headers.get('content-type')||'',chunks=[];let count=0;const report=()=>onProgress({received:byteMode?received+count:completed,total,completed,bytes:bytes+count,file:url.split('/').pop(),complete:false});if(byteMode&&(r.headers.get('content-encoding')&&!['identity'].includes(r.headers.get('content-encoding'))||Number(r.headers.get('content-length'))!==sizes[i])){byteMode=false;total=urls.length;}if(i!==0&&/text\/html/i.test(type))throw Error('Unexpected HTML returned for '+url.split('/').pop());if(r.body?.getReader){const reader=r.body.getReader();try{for(;;){const part=await reader.read();if(part.done)break;chunks.push(part.value);count+=part.value.byteLength;if(byteMode&&count>sizes[i]){byteMode=false;total=urls.length;}report();}}finally{reader.releaseLock();}}else{const data=new Uint8Array(await r.arrayBuffer());chunks.push(data);count=data.length;report();}if(!count)throw Error('Empty file: '+url.split('/').pop());const text=await new Blob(chunks).text();if(i===0){const s=spec(new DOMParser().parseFromString(text,'text/html'));if(!s||s.build!==b.build||s.type!==b.type)throw Error('Build changed during download. Check for updates again.');}else if(/^\s*(?:<!doctype html|<html)/i.test(text))throw Error('Invalid source file');if(byteMode&&count!==sizes[i]){byteMode=false;total=urls.length;}received+=count;bytes+=count;completed++;onProgress({received:byteMode?received:completed,total,completed,bytes,file:url.split('/').pop(),complete:completed===urls.length});}
+ return b.url;}
+window.WW11UpdateDetector={MAIN,INTERVAL,current,folder,spec,compare,newer,mode,locked,setMode,tabs:()=>tabs().length,snapshot,check,prepare,confirm,forceNotice:()=>read('forceNotice',0),nextCheck:()=>Math.max(read('lastCheck',0)+INTERVAL,read('apiBlockedUntil',0)),lastCheck:()=>read('lastCheck',0)};
+})();

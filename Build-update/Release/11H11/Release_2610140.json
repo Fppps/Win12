@@ -1,0 +1,9 @@
+{
+    "version": "11H11",
+    "description": "11H11 Release Update.",
+    "build": "2611145",
+    "update_date": "2026-12-12",
+    "Verification": true,
+    "Feature-Update": false,
+    "Major-Update": true
+}

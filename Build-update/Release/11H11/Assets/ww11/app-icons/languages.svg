@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="515" height="515" viewBox="0 0 515 515" role="img" aria-label="Languages">
+  <defs>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="515" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#404040"/><stop offset="1" stop-color="#808080"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="257.5" x2="0" y2="515" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eeeeee"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="letterA" x1="0" y1="28" x2="0" y2="237" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4f4f4"/><stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="letterWen" x1="0" y1="276" x2="0" y2="479" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2b2b2b"/><stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <clipPath id="rim"><circle cx="257.5" cy="257.5" r="257.5"/></clipPath>
+  </defs>
+  <circle cx="257.5" cy="257.5" r="257.5" fill="url(#dark)"/>
+  <circle cx="257.5" cy="515" r="257.5" fill="url(#light)" clip-path="url(#rim)"/>
+  <path fill="url(#letterA)" fill-rule="evenodd" d="M242 28H272L357 237H326L302 173.5H214L191.5 237H162.5Z M257 50L222 151.5H294Z"/>
+  <path fill="url(#letterWen)" fill-rule="evenodd" d="M244.8 283.8L260.5 275.8L277.5 304.5L261.5 312.5Z M161.5 312.5H360.5V327.5H322C315 364 300 397 273.5 422C296 437 326 449 362 459.5L347.5 477C313 466 282 452 261.5 434.5C236 452 205 466 171.5 478.5L159 462.5C196 450 227 436 249 422C223 397 208 363 200.5 327.5H161.5Z M216.5 327.5C223 360 237 389 261.5 412.5C284 390 299 361 305 327.5Z"/>
+</svg>

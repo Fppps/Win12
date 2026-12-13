@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="710" viewBox="31.5 28 710 710" role="img" aria-label="Discovery Hub">
+  <defs>
+    <linearGradient id="blue" x1="207" y1="28" x2="-38" y2="518" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#128bef"/><stop offset="1" stop-color="#1251d9"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="618" y1="30" x2="382" y2="622" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fa5c25"/><stop offset="1" stop-color="#ef16f4"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="513" x2="0" y2="738" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19a70e"/><stop offset="1" stop-color="#98f20c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="383.4" cy="625.5" r="112.5" fill="url(#green)"/>
+  <path fill="url(#blue)" d="M383.5 622.5C312 556 235 480 170 404C97 319 48.5 248 48.5 188C48.5 99.7 119 28 207 28C282 28 338 78 358 148C381 223 384.5 305 384.5 394Z"/>
+  <path fill="url(#pink)" d="M383.5 622.5C455 556 537 480 602 404C675 319 724.5 248 724.5 188.5C724.5 101.2 654 30 567 30C491 30 436 79 415 148C393 223 382.5 305 382.5 428Z"/>
+</svg>

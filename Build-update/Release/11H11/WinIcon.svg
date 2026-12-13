@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="windows-gradient" gradientUnits="userSpaceOnUse" x1="35" y1="35" x2="562" y2="331.4">
+      <stop offset="0" stop-color="#11b8fc"/>
+      <stop offset="1" stop-color="#1164ee"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#windows-gradient)" d="M125 35H249V249H35V125A90 90 0 0 1 125 35ZM265 35H389A90 90 0 0 1 479 125V249H265ZM35 265H249V478H125A90 90 0 0 1 35 388ZM265 265H479V388A90 90 0 0 1 389 478H265Z"/>
+</svg>

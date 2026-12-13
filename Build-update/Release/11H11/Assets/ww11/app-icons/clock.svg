@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 126 126" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1.695131,0,0,1.695131,-12.191325,-33.21447)">
+        <circle cx="44.357" cy="56.759" r="37.165" style="fill:url(#_Linear1);"/>
+    </g>
+    <g transform="matrix(1,0,0,1,-1003.981637,-1000.348195)">
+        <g id="_11H11_Clock" affinity:id="11H11_Clock" transform="matrix(0.182479,0,0,0.182479,997.631145,998.559686)">
+            <circle cx="379" cy="354" r="272" style="fill:url(#_Linear2);"/>
+            <g transform="matrix(5.293345,1.418348,-1.477849,5.515408,-3697.350701,-7019.475356)">
+                <path d="M1066.786,1033.294C1067.7,1033.294 1068.577,1033.642 1069.224,1034.263C1069.871,1034.884 1070.234,1035.725 1070.234,1036.603L1070.234,1063.157L1063.337,1063.157L1063.337,1036.603C1063.337,1035.725 1063.7,1034.884 1064.346,1034.263C1064.993,1033.642 1065.87,1033.294 1066.785,1033.294L1066.786,1033.294Z"/>
+            </g>
+            <g transform="matrix(-5.480074,0,0,-5.709861,6225.032211,6424.480788)">
+                <path d="M1066.786,1033.294C1068.69,1033.294 1070.234,1034.775 1070.234,1036.603L1070.234,1063.157L1063.337,1063.157L1063.337,1036.603C1063.337,1034.775 1064.88,1033.294 1066.785,1033.294L1066.786,1033.294Z" style="fill:rgb(252,0,0);"/>
+            </g>
+            <g transform="matrix(4.145907,-4.145907,2.517043,2.517043,-6719.762294,2104.98548)">
+                <path d="M1066.787,1033.294C1067.701,1033.294 1068.578,1033.892 1069.224,1034.957C1069.871,1036.022 1070.234,1037.466 1070.234,1038.972L1070.234,1063.157L1063.337,1063.157L1063.337,1038.972C1063.337,1037.466 1063.7,1036.022 1064.346,1034.957C1064.993,1033.892 1065.869,1033.294 1066.784,1033.294L1066.787,1033.294Z"/>
+            </g>
+            <g transform="matrix(10.016214,0,0,10.016214,-10306.149951,-9956.930033)">
+                <circle cx="1066.785" cy="1029.431" r="3.449"/>
+            </g>
+        </g>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.116013,-74.330543,74.330543,0.116013,44.241225,93.924587)"><stop offset="0" style="stop-color:rgb(108,108,108);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(79,79,79);stop-opacity:1"/></linearGradient>
+        <linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,544,-544,0,0,82)"><stop offset="0" style="stop-color:rgb(228,228,228);stop-opacity:1"/><stop offset="1" style="stop-color:white;stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>
