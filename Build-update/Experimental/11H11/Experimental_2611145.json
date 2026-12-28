@@ -1,8 +1,8 @@
 {
     "version": "11H11",
-    "description": "11H11 Experimental (Alpha) insider update.",
-    "build": "2611145",
-    "update_date": "2026-11-15",
+    "description": "11H11 Future experimental build.",
+    "build": "2611165",
+    "update_date": "2026-12-28",
     "Verification": false,
     "Feature-Update": true,
     "Major-Update": false
